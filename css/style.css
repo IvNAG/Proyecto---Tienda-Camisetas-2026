@@ -1,0 +1,297 @@
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background-color: var(
+    --color-bg
+  ); /* Aprovecha y pon el color de fondo aquí */
+  color: var(--color-text-body);
+}
+
+:root {
+  --color-primary: #010b00; /* Fondo del Header */
+  --color-secondary: #2f2c26; /* Fonde del footer */
+  --color-accent: #c19193; /* Detalles o botones */
+  --color-text-body: #2f2c26; /*Texto general */
+  --color-bg: #efefe5; /* Fondo de la página*/
+  --color-white: #ffffff; /* Blanco puro para textos sobre fondo oscuro */
+}
+/*--------------------------------HEADER-------------------------------------------------*/
+
+/* --- BARRA DE ANUNCIOS SUPERIOR --- */
+.top-bar {
+  background-color: #eecda3;
+  color: white;
+  padding: 8px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.social-icons {
+  display: flex;
+  gap: 15px;
+}
+
+.social-icons i {
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.social-icons i:hover {
+  transform: scale(1.2);
+}
+
+.promo-text {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+  flex-grow: 1;
+  justify-content: center;
+}
+
+header {
+  background-color: var(--color-primary);
+  padding: 20px 40px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  color: var(--color-white);
+  font-size: 1.5rem;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+header nav ul {
+  display: flex; /*Esto pone Camisetas y Short en fila */
+  gap: 20px; /* Los separa entre sí */
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+header a {
+  color: var(--color-white);
+  text-decoration: none;
+  font-weight: bold;
+  text-transform: uppercase;
+  transition: all 0.3s ease;
+}
+
+header a:hover {
+  color: var(--color-accent);
+}
+
+.logo-img {
+  height: 60px;
+  width: auto;
+  object-fit: contain; /* Asegura que se vea completa */
+}
+
+.cart {
+  gap: 8px;
+}
+
+.cart .material-icons {
+  font-size: 1.3rem;
+}
+
+header nav ul li a,
+.cart {
+  background-color: rgba(255, 255, 255, 0.1);
+  padding: 10px 20px;
+  border-radius: 50px;
+  display: flex;
+  align-items: center;
+  height: 45px;
+  font-size: 0.9rem;
+}
+
+header nav ul li a:hover,
+.cart:hover {
+  background-color: var(--color-accent);
+  color: var(--color-primary);
+  transform: scale(1.05);
+}
+
+.cart .material-icons {
+  font-size: 1.2rem;
+}
+
+/* -------------MAIN------------- */
+.products-section {
+  max-width: 1200px;
+  margin: 40px auto; /* Centrado y con aire arriba/abajo */
+  padding: 0 20px;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 3rem;
+  margin-bottom: 50px;
+  text-transform: uppercase;
+  color: var(--color-primary);
+  font-family: "Oswald", sans-serif;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+}
+
+.product-card {
+  background-color: var(--color-white);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.product-card:hover {
+  transform: translateY(-10px); /* Levita al pasar el mouse */
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+}
+
+.card-image {
+  height: 300px; /* Altura fija para que todas sean iguales */
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f9f9f9;
+}
+
+.card-image img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 5px 5px rgba(0, 0, 0, 0.2));
+}
+
+.card-info {
+  padding: 25px; /* Más aire */
+  background: white;
+}
+
+.card-info h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  height: 2.4em;
+}
+
+.card-info .price {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--color-primary);
+  margin-bottom: 20px;
+  display: block;
+}
+
+.card-info button {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  border: none;
+  padding: 12px 20px;
+  border-radius: 50px;
+  font-weight: bold;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s;
+  width: 100%;
+}
+
+.card-info button:hover {
+  background-color: var(--color-accent);
+  color: var(--color-primary);
+}
+/*----------------------FOOTER----------------------*/
+footer {
+  background-color: #111; /* Negro casi puro */
+  color: white;
+  padding: 40px 20px;
+  margin-top: 50px;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-around; /* Reparte el espacio */
+  flex-wrap: wrap;
+  gap: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.footer-section h3 {
+  color: var(--color-accent, #c19193); /* Usa tu variable o un color fijo */
+  margin-bottom: 15px;
+  font-size: 1.2rem;
+}
+
+/* Estilo básico del formulario para que no se vea horrible */
+#newsletter-form {
+  display: flex;
+  gap: 10px;
+}
+
+#newsletter-form input {
+  padding: 8px;
+  border-radius: 5px;
+  border: none;
+}
+
+#newsletter-form button {
+  background-color: var(--color-accent, #c19193);
+  border: none;
+  color: black;
+  padding: 8px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.socials i {
+  font-size: 1.5rem;
+  margin-right: 15px;
+  cursor: pointer;
+}
+
+.copyright {
+  text-align: center;
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid #333;
+  font-size: 0.9rem;
+  color: #777;
+}
+img {
+  max-width: 100%;
+  height: auto;
+}
